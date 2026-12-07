@@ -361,3 +361,8 @@ def test_account_login_redirects_to_admin_login(client):
     resp = client.get(reverse("login") + "?next=/admin/")
     assert resp.status_code == 302
     assert resp["Location"] == reverse("admin:login") + "?next=/admin/"
+
+
+def test_tinymce_filebrowser_is_not_available(client):
+    resp = client.get("/en/tinymce/filebrowser/")
+    assert resp.status_code == 404
