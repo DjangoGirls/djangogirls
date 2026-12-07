@@ -39,6 +39,7 @@ urlpatterns += i18n_patterns(
     # Regular links:
     path("admin/", admin.site.urls),
     path("pages/", include("django.contrib.flatpages.urls")),
+    path("account/login/", RedirectView.as_view(pattern_name="admin:login", query_string=True)),
     path("account/", include("django.contrib.auth.urls")),
     path("coach/", include("coach.urls")),
     path("contact/", include("contact.urls")),

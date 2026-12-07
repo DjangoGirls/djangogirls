@@ -75,11 +75,8 @@ def success(request, currency, amount):
 
 
 def error(request):
-    if "stripe_message" in request.session:
-        error_message = request.session.get("stripe_message")
-        del request.session["stripe_message"]
-
-    return render(request, "donations/error.html", {"stripe_message": error_message})
+    stripe_message = request.session.pop("stripe_message", None)
+    return render(request, "donations/error.html", {"stripe_message": stripe_message})
 
 
 def sponsors(request):

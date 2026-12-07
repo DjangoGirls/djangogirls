@@ -96,3 +96,17 @@ def test_charge_post_api_connection_error(client):
 def test_crowdfunding_page(client):
     response = client.get(reverse("donations:crowdfunding"))
     assert response.status_code == 200
+
+
+def test_error_without_stripe_message(client):
+    resp = client.get(reverse("donations:error"))
+    assert resp.status_code == 200
+
+
+def test_error_shows_stripe_message_once(client):
+    session = client.session
+    session["stripe_message"] = "Your card was declined."
+    session.save()
+
+    assertContains(client.get(reverse("donations:error")), "Your card was declined.")
+    assert "stripe_message" not in client.session
