@@ -1,5 +1,5 @@
 from django.urls import reverse
-from pytest_django.asserts import assertContains, assertQuerysetEqual, assertTemplateUsed
+from pytest_django.asserts import assertContains, assertQuerySetEqual, assertTemplateUsed
 
 from jobboard.models import Job
 
@@ -11,7 +11,7 @@ def test_jobboard_index_view(client, jobs):
     assertContains(response, "Site Reliability Engineering Systems Engineer")
     assertTemplateUsed(response, "jobboard/index.html")
     assert len(job_list) == 4
-    assertQuerysetEqual(list(response.context["job_list"]), job_list)
+    assertQuerySetEqual(list(response.context["job_list"]), job_list)
 
 
 def test_job_detail_view(client, job):
