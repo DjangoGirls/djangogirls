@@ -4,7 +4,7 @@
 #
 #    pip-compile requirements.in
 #
-asgiref==3.6.0
+asgiref==3.13.0
     # via
     #   django
     #   django-countries
@@ -42,7 +42,7 @@ distlib==0.3.9
     # via virtualenv
 dj-database-url==0.5.0
     # via -r requirements.in
-django==4.2.30
+django==5.2.17
     # via
     #   -r requirements.in
     #   django-admin-sortable2

@@ -13,7 +13,7 @@ django-markdown-deux==1.0.6
 django-recaptcha
 django-storages[boto3]==1.14.6
 django-tinymce
-django>=4.2,<5
+django>=5.2.17,<6
 easy-thumbnails
 easydict==1.10
 pillow==13.0.0
