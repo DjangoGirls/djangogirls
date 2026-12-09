@@ -355,3 +355,14 @@ def test_index_fundraising_bar_shows_percentage(client, latest_stats):
 
     assert latest_stats.percentage_of_goal == 20
     assert 'class="pledge" style="width: 20%"' in resp.content.decode()
+
+
+def test_account_login_redirects_to_admin_login(client):
+    resp = client.get(reverse("login") + "?next=/admin/")
+    assert resp.status_code == 302
+    assert resp["Location"] == reverse("admin:login") + "?next=/admin/"
+
+
+def test_tinymce_filebrowser_is_not_available(client):
+    resp = client.get("/en/tinymce/filebrowser/")
+    assert resp.status_code == 404

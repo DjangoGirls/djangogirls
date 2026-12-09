@@ -5,8 +5,11 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.generic.base import RedirectView
 from django.views.i18n import JavaScriptCatalog
+from tinymce.urls import urlpatterns as tinymce_urlpatterns
 
 from core.views import coc_legacy
+
+tinymce_urls_without_filebrowser = [url for url in tinymce_urlpatterns if url.name != "tinymce-filebrowser"]
 
 urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
@@ -35,10 +38,11 @@ urlpatterns += i18n_patterns(
         RedirectView.as_view(url="/account/password_reset", permanent=True),
         name="admin_password_reset",
     ),
-    path("tinymce/", include("tinymce.urls")),
+    path("tinymce/", include(tinymce_urls_without_filebrowser)),
     # Regular links:
     path("admin/", admin.site.urls),
     path("pages/", include("django.contrib.flatpages.urls")),
+    path("account/login/", RedirectView.as_view(pattern_name="admin:login", query_string=True)),
     path("account/", include("django.contrib.auth.urls")),
     path("coach/", include("coach.urls")),
     path("contact/", include("contact.urls")),
