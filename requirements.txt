@@ -38,7 +38,7 @@ cryptography==50.0.2
     # via google-auth
 cssselect==1.6.0
     # via pyquery
-distlib==0.3.9
+distlib==0.4.4
     # via virtualenv
 dj-database-url==0.5.0
     # via -r requirements.in
@@ -134,13 +134,14 @@ packaging==26.3
     # via
     #   build
     #   pytest
+    #   virtualenv
 pillow==13.0.0
     # via
     #   -r requirements.in
     #   easy-thumbnails
 pip-tools==7.6.0
     # via -r requirements.in
-platformdirs==4.3.6
+platformdirs==4.14.10
     # via virtualenv
 pluggy==1.7.0
     # via
@@ -244,7 +245,7 @@ urllib3==1.26.19
     #   sentry-sdk
 vcrpy==8.3.0
     # via -r requirements.in
-virtualenv==21.7.13
+virtualenv==21.14.13
     # via pre-commit
 webencodings==0.5.1
     # via
