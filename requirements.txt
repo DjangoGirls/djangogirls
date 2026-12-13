@@ -83,7 +83,7 @@ django-storages[boto3]==1.14.6
     # via -r requirements.in
 django-tinymce==4.1.0
     # via -r requirements.in
-easy-thumbnails==2.8.5
+easy-thumbnails==2.10.1
     # via -r requirements.in
 easydict==1.10
     # via -r requirements.in
