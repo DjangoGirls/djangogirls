@@ -369,7 +369,7 @@ class ApplicationAuditLog(models.Model):
     state and RSVP status."""
 
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
-    category = models.CharField(choices=AuditLogCategory.choices, default=AuditLogCategory.STATE, max_length=255)
+    category = models.CharField(choices=AuditLogCategory, default=AuditLogCategory.STATE, max_length=255)
     old_value = models.CharField(blank=True, max_length=255)
     new_value = models.CharField(blank=True, max_length=255)
     user_source = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
