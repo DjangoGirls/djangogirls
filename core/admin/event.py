@@ -10,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from ..filters import OpenRegistrationFilter
 from ..forms import AddOrganizerForm, EventForm
 from ..models import Event
+from .url_fields import ASSUME_HTTPS
 
 
 @admin.action(description="Clone selected Events")
@@ -54,6 +55,7 @@ def unfreeze_action(modeladmin, request, queryset):
 
 
 class EventAdmin(admin.ModelAdmin):
+    formfield_overrides = ASSUME_HTTPS
     list_display = (
         "name",
         "organizers",

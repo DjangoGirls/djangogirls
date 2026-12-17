@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from coach.models import Coach
+from core.admin.url_fields import ASSUME_HTTPS
 from core.models import EventPageContent
 
 
@@ -12,6 +13,7 @@ class CoachInline(admin.TabularInline):
 
 @admin.register(Coach)
 class CoachAdmin(admin.ModelAdmin):
+    formfield_overrides = ASSUME_HTTPS
     list_display = ("name", "photo_display_for_admin", "twitter_handle", "url")
     search_fields = ("name", "twitter_handle", "url")
 
