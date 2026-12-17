@@ -3,6 +3,8 @@ from django.shortcuts import get_object_or_404, redirect
 from django.urls import path
 from django.utils.translation import gettext_lazy as _
 
+from core.admin.url_fields import ASSUME_HTTPS
+
 from .models import GlobalPartner
 
 GLOBALPARTNER_CHANGELIST = "admin:globalpartners_globalpartner_changelist"
@@ -10,6 +12,7 @@ GLOBALPARTNER_CHANGELIST = "admin:globalpartners_globalpartner_changelist"
 
 @admin.register(GlobalPartner)
 class GlobalPartnerAdmin(admin.ModelAdmin):
+    formfield_overrides = ASSUME_HTTPS
     list_display = (
         "company_name",
         "patreon_sponsor",

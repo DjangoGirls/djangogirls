@@ -2,6 +2,9 @@ from datetime import datetime
 from unittest import mock
 
 import pytest
+from django import forms
+from django.contrib import admin
+from django.db.models import URLField
 from django.urls import reverse
 
 from core.models import Event, EventPageContent, EventPageMenu, User
@@ -205,3 +208,23 @@ def test_reorder_event_page_items_only_changes_one_event(admin_client, future_ev
     assert response.status_code == 200
     assert list(model.objects.filter(event=future_event)) == [second, third, first]
     assert list(model.objects.filter(event=past_event).values_list("pk", "position")) == other_event_items
+
+
+def admins_with_url_fields():
+    return [
+        model_admin
+        for model, model_admin in admin.site._registry.items()
+        if any(isinstance(field, URLField) for field in model._meta.get_fields())
+    ]
+
+
+@pytest.mark.parametrize("model_admin", admins_with_url_fields(), ids=str)
+def test_admin_url_fields_assume_https(rf, admin_user, model_admin):
+    request = rf.get("/")
+    request.user = admin_user
+
+    form_fields = model_admin.get_form(request)().fields.values()
+
+    url_fields = [field for field in form_fields if isinstance(field, forms.URLField)]
+    assert url_fields
+    assert all(field.assume_scheme == "https" for field in url_fields)

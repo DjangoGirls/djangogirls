@@ -39,12 +39,12 @@ class Form(models.Model):
             "Yay! That's a huge step already, we're proud of you!\n\n"
             "Mind that this is not a confirmation of participation in the event, but a confirmation that we received "
             "your application.\n\n"
-            "You'll receive an email from the team that organizes Django Girls {CITY} soon."
+            "You'll receive an email from the team that organizes Django Girls {CITY} soon. "
             "You can always reach them by answering to this email or by writing to {your event mail}.\n\n"
             "Please watch out for a confirmation email and add our email address to your address book, so that future "
-            "emails do not go into spam."
+            "emails do not go into spam. "
             "In the past, we have had many email invitations to the workshop go into spam and have had many "
-            "applicants miss our invitation!"
+            "applicants miss our invitation! "
             "We wouldn't want that to happen to you! \n\n"
             "For your reference, we're attaching your answers below.\n\n"
             "Hugs, cupcakes and high-fives!\n"
@@ -369,7 +369,7 @@ class ApplicationAuditLog(models.Model):
     state and RSVP status."""
 
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
-    category = models.CharField(choices=AuditLogCategory.choices, default=AuditLogCategory.STATE, max_length=255)
+    category = models.CharField(choices=AuditLogCategory, default=AuditLogCategory.STATE, max_length=255)
     old_value = models.CharField(blank=True, max_length=255)
     new_value = models.CharField(blank=True, max_length=255)
     user_source = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)

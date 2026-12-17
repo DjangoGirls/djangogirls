@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from core.admin.url_fields import ASSUME_HTTPS
 from core.models import EventPageContent
 
 from .models import Donor, Sponsor
@@ -13,6 +14,7 @@ class SponsorInline(admin.TabularInline):
 
 @admin.register(Sponsor)
 class SponsorAdmin(admin.ModelAdmin):
+    formfield_overrides = ASSUME_HTTPS
     list_display = ("id", "name", "logo_display_for_admin", "url")
     list_per_page = 50
     search_fields = ("name",)

@@ -1,5 +1,7 @@
+import re
 from datetime import timedelta
 
+import pytest
 from django.utils import timezone
 
 from applications.models import Form
@@ -38,3 +40,9 @@ def test_application_closed(event):
     now = timezone.now()
     form = Form.objects.create(event=event, open_from=now - timedelta(days=2), open_until=now - timedelta(days=1))
     assert form.application_open is False
+
+
+@pytest.mark.parametrize("field_name", ["confirmation_mail", "text_description"])
+def test_default_text_has_a_space_after_each_sentence(field_name):
+    default = str(Form._meta.get_field(field_name).default)
+    assert not re.search(r"[.!?][A-Z]", default)
