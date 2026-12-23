@@ -224,7 +224,7 @@ six==1.16.0
     #   python-dateutil
 slack-sdk==3.19.5
     # via -r requirements.in
-sqlparse==0.6.0
+sqlparse==0.6.1
     # via
     #   django
     #   django-debug-toolbar
